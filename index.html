@@ -48,11 +48,6 @@
   .reveal-text span { color: #fff; transition: color .25s linear; }
   .reveal-text span.on { color: #111; }
 
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-track { animation: none; }
-    .slide.active { animation: none; }
-  }
-
 /* ================= INTERACTION LAYER ================= */
 :focus-visible { outline: 2px solid #ff1e00; outline-offset: 3px; }
 
@@ -191,11 +186,6 @@
 .hm .dl { display: inline-block; margin-top: 14px; font-size: 14px; color: #9a9a9a; border-bottom: 1px solid #444; }
 .hm .dl:hover { color: #fff; }
 
-@media (prefers-reduced-motion: reduce) {
-  .js .rv { opacity: 1; transform: none; transition: none; }
-  .caret, #dots button.on::after { animation: none; }
-  .bar-fill, .chart > div, .chat-row, .layer-i, .more { transition: none; }
-}
 
 /* ---- bug fixes ---- */
 .slides-grid { display: grid; }
@@ -662,7 +652,8 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the owner chose to play every animation for all visitors, even with the device's Reduce Motion setting on
+  const reduce = false;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
