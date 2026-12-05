@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff1e00'/%3E%3Ctext x='32' y='46' font-family='Arial,Helvetica,sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23fff'%3EB%3C/text%3E%3C/svg%3E">
 <title>Balavignesh Arunagiri | Developer</title>
 <meta name="description" content="Developer with 3+ years of experience in enterprise workflow automation, application upgrades, production support and release management on the Cora Sequence (PNMsoft) BPM platform.">
 
@@ -34,7 +36,7 @@
   .marquee-track { animation: marquee 30s linear infinite; width: max-content; }
 
   /* glass frame around dashboard mocks */
-  .glass { background: rgba(255,255,255,.22); border: 1.5px solid rgba(255,255,255,.4); backdrop-filter: blur(6px); }
+  .glass { background: rgba(255,255,255,.22); border: 1.5px solid rgba(255,255,255,.4); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 
   .bar-fill { background: linear-gradient(90deg, #ff7a6b, #ff1e00); }
 
@@ -64,6 +66,8 @@
 #pill a:hover { color: #fff; }
 #pill a.on { background: #ff1e00; color: #fff; }
 #pill .hire { background: #fff; color: #000; margin-left: 4px; }
+#contact a { transition: color .3s; }
+#contact.flash a { color: #ff1e00; }
 #pill .hire:hover { background: #e5e5e5; }
 @media (max-width: 639px) { #pill a, #pill button { font-size: 12px; padding: 7px 9px; } #pill .hire { display: none; } }
 
@@ -75,7 +79,7 @@
 /* cursor glow (fine pointers only) */
 #glow { position: fixed; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; pointer-events: none; z-index: 5; opacity: 0; background: radial-gradient(circle, rgba(255,30,0,.20) 0%, rgba(255,30,0,.06) 40%, transparent 70%); mix-blend-mode: screen; transition: opacity .4s; will-change: transform; }
 #glow.on { opacity: 1; }
-@media (hover: none), (pointer: coarse) { #glow { display: none; } }
+@media (hover: none) { #glow { width: 320px; height: 320px; margin: -160px 0 0 -160px; } }
 
 /* toast */
 #toast { position: fixed; left: 50%; bottom: 28px; z-index: 120; transform: translate(-50%, 30px); opacity: 0; background: #fff; color: #000; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px; pointer-events: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
@@ -93,7 +97,7 @@
 /* tilt photo glare */
 .tilt { transform-style: preserve-3d; will-change: transform; }
 .glare { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.28), transparent 55%); }
-.tilt:hover .glare { opacity: 1; }
+.tilt:hover .glare, .tilt.tilting .glare { opacity: 1; }
 
 /* marquee */
 .marquee-track:hover { animation-play-state: paused; }
@@ -159,8 +163,8 @@
 [data-mag] { transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s; will-change: transform; }
 
 /* contact dialog */
-#hire { margin: auto; width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; padding: 0; background: #0a0a0a; color: #fff; border: 1px solid #262626; border-radius: 24px; box-shadow: 0 30px 120px rgba(0,0,0,.7), 0 0 0 1px rgba(255,30,0,.12); }
-#hire::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(6px); }
+#hire { margin: auto; width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; padding: 0; background: #0a0a0a; color: #fff; border: 1px solid #262626; border-radius: 24px; box-shadow: 0 30px 120px rgba(0,0,0,.7), 0 0 0 1px rgba(255,30,0,.12); }
+#hire::backdrop { background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 #hire[open] { animation: pop .35s cubic-bezier(.2,.8,.2,1); }
 @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
 .hm { padding: 30px; background-image: radial-gradient(circle, #232323 1.2px, transparent 1.5px); background-size: 18px 18px; border-radius: 24px; }
@@ -215,7 +219,7 @@
 #work ol li > span.absolute { top: 26px; bottom: 0; height: auto; }
 @media (max-width: 639px) {
   /* impact tile: keep the caption clear of the bar chart */
-  #impact .dots > div:last-child { max-width: 140px; }
+  #impact .dots > div:last-of-type { max-width: 140px; }
   #impact .chart { gap: 6px; }
   #impact .chart > div { width: 26px; }
 }
@@ -232,7 +236,30 @@
 .net { height: 230px; }
 .net-hint { top: 95px; }
 @media (min-width: 640px) { .about-wrap { padding-top: 280px !important; } .net { height: 280px; } .net-hint { top: 120px; } }
-@media (hover: none), (pointer: coarse) { .net-hint { display: none; } }
+/* touch devices: tap feedback on the Hire Me buttons (the magnetic pull needs a mouse) */
+@media (hover: none) { [data-hire]:active, header a[href^="mailto:"]:active, #work a[href^="mailto:"]:active { transform: scale(.96); } }
+
+/* ---- responsive pass: small phones, landscape phones ---- */
+@media (max-width: 419px) {
+  /* Erste tile: smaller bar chart so it no longer runs into the caption */
+  #impact .absolute.flex.items-end { transform: scale(.55); transform-origin: bottom right; }
+  #impact .dots > div:last-of-type { max-width: calc(100% - 82px); }
+  /* work cards: give the dashboard mock-ups more room */
+  #work article > .dots { padding-left: 22px; padding-right: 22px; }
+  #work article > div:last-child { padding: 32px 12px; }
+  #work .glass { padding: 8px; }
+  #work .glass .px-\[32px\] { padding-left: 18px; padding-right: 18px; }
+  #work .glass .px-\[24px\] { padding-left: 16px; padding-right: 16px; }
+  #work .glass .text-\[18px\] { font-size: 16px; }
+}
+@media (max-width: 359px) {
+  .rel-grid { font-size: 10px; }
+  .rel-grid > div { padding-left: 8px; padding-right: 4px; }
+}
+/* phones turned sideways: less empty space above the hero */
+@media (orientation: landscape) and (max-height: 500px) {
+  header > .mx-auto { padding-top: 80px; }
+}
 
 /* small tablets (640-767px): the hero goes side by side, so let the photo card shrink instead of overflowing */
 @media (min-width: 640px) and (max-width: 767px) {
@@ -710,18 +737,45 @@
 
   /* ---------- 3D tilt ---------- */
   function tilt(el, max) {
-    if (!finePointer || reduce) return;
+    if (reduce) return null;
     el.classList.add('tilt');
     const glare = document.createElement('i'); glare.className = 'glare'; el.appendChild(glare);
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    const tiltTo = (x, y) => { // x, y: 0..1 across the element
       el.style.transition = 'transform .12s';
       el.style.transform = `perspective(900px) rotateX(${((.5 - y) * max).toFixed(2)}deg) rotateY(${((x - .5) * max).toFixed(2)}deg) scale(1.015)`;
       glare.style.setProperty('--gx', x * 100 + '%'); glare.style.setProperty('--gy', y * 100 + '%');
-    });
-    el.addEventListener('pointerleave', () => { el.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)'; el.style.transform = ''; });
+      el.classList.add('tilting');
+    };
+    const apply = (cx, cy) => {
+      const r = el.getBoundingClientRect();
+      tiltTo(clamp((cx - r.left) / r.width, 0, 1), clamp((cy - r.top) / r.height, 0, 1));
+    };
+    const reset = () => { el.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)'; el.style.transform = ''; el.classList.remove('tilting'); };
+    if (finePointer) {
+      el.addEventListener('pointermove', e => apply(e.clientX, e.clientY));
+      el.addEventListener('pointerleave', reset);
+    } else {
+      // touch: passive listeners follow the finger without ever blocking page scroll
+      const onTouch = e => { const t = e.touches[0]; if (t) apply(t.clientX, t.clientY); };
+      el.addEventListener('touchstart', onTouch, { passive: true });
+      el.addEventListener('touchmove', onTouch, { passive: true });
+      el.addEventListener('touchend', reset); el.addEventListener('touchcancel', reset);
+    }
+    return { tiltTo, reset };
   }
-  $$('header .relative.h-\\[412px\\]').forEach(el => tilt(el, 12));
+  $$('header .relative.h-\\[412px\\]').forEach(el => {
+    const t = tilt(el, 12);
+    if (!t || finePointer) return;
+    // touch devices: one gentle sweep the first time the photo is on screen, so it reads as interactive
+    const io = new IntersectionObserver(async es => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      await sleep(700);
+      const path = [[.2, .3], [.8, .35], [.75, .75], [.3, .7], [.5, .5]];
+      for (const [x, y] of path) { t.tiltTo(x, y); el.style.transition = 'transform .35s ease-in-out'; await sleep(300); }
+      t.reset();
+    }, { threshold: .6 });
+    io.observe(el);
+  });
 
   /* ---------- magnetic buttons ---------- */
   if (finePointer && !reduce) {
@@ -737,10 +791,20 @@
 
   /* ---------- cursor glow ---------- */
   (function () {
-    const g = $('#glow'); if (!finePointer || reduce) return;
+    const g = $('#glow'); if (reduce) return;
     let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
-    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; g.classList.add('on'); if (!raf) raf = requestAnimationFrame(step); }, { passive: true });
-    document.addEventListener('pointerleave', () => g.classList.remove('on'));
+    const to = (cx, cy) => { tx = cx; ty = cy; g.classList.add('on'); if (!raf) raf = requestAnimationFrame(step); };
+    if (finePointer) {
+      addEventListener('pointermove', e => to(e.clientX, e.clientY), { passive: true });
+      document.addEventListener('pointerleave', () => g.classList.remove('on'));
+    } else {
+      // touch: the glow follows the finger while it is down
+      const onTouch = e => { const t = e.touches[0]; if (!t) return; if (!g.classList.contains('on')) { x = t.clientX; y = t.clientY; } to(t.clientX, t.clientY); };
+      addEventListener('touchstart', onTouch, { passive: true });
+      addEventListener('touchmove', onTouch, { passive: true });
+      const off = () => g.classList.remove('on');
+      addEventListener('touchend', off); addEventListener('touchcancel', off);
+    }
     function step() { x += (tx - x) * .14; y += (ty - y) * .14; g.style.transform = `translate(${x}px, ${y}px)`; raf = (Math.abs(tx - x) + Math.abs(ty - y) > .5) ? requestAnimationFrame(step) : 0; }
   })();
 
@@ -769,7 +833,7 @@
     function size() {
       const dpr = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
       W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(70, W * H / 15000));
+      const n = Math.round(Math.min(70, Math.max(30, W * H / 15000))); // at least 30 so the small phone canvas isn't empty
       pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 }));
       if (!run) frame();
     }
@@ -794,8 +858,20 @@
       }
       if (run && !reduce) raf = requestAnimationFrame(frame);
     }
-    sec.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-    sec.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+    const setPt = (cx, cy) => { const r = cv.getBoundingClientRect(); mouse.x = cx - r.left; mouse.y = cy - r.top; };
+    if (finePointer) {
+      sec.addEventListener('pointermove', e => setPt(e.clientX, e.clientY));
+      sec.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+    } else {
+      // touch: pointer events get cancelled once the page starts scrolling, so use passive touch events instead
+      let hold;
+      const onTouch = e => { const t = e.touches[0]; if (!t) return; clearTimeout(hold); setPt(t.clientX, t.clientY); };
+      sec.addEventListener('touchstart', onTouch, { passive: true });
+      sec.addEventListener('touchmove', onTouch, { passive: true });
+      const release = () => { clearTimeout(hold); hold = setTimeout(() => { mouse.x = mouse.y = -999; }, 700); };
+      sec.addEventListener('touchend', release); sec.addEventListener('touchcancel', release);
+      const hint = $('.net-hint'); if (hint) hint.textContent = 'Touch & drag';
+    }
     new IntersectionObserver(es => { run = es[0].isIntersecting; cancelAnimationFrame(raf); if (run) frame(); }).observe(cv);
     addEventListener('resize', size); size();
   })();
@@ -918,23 +994,45 @@
   function updateReveal() {
     if (!rp) return;
     const r = rp.getBoundingClientRect(), vh = innerHeight;
-    const prog = clamp((vh * .9 - r.top) / (vh * .5), 0, 1), n = Math.round(prog * rSpans.length);
+    const prog = reduce ? 1 : clamp((vh * .9 - r.top) / (vh * .5), 0, 1), n = Math.round(prog * rSpans.length);
     rSpans.forEach((s, k) => s.classList.toggle('on', k < n));
   }
 
   /* ---------- nav pill, progress bar, back-to-top ---------- */
   const pill = $('#pill'), progress = $('#progress'), toTop = $('#toTop');
   const navLinks = $$('#pill a'), sections = navLinks.map(a => $(a.getAttribute('href')));
-  let ticking = false;
+  let ticking = false, navLock = null, lockDest = 0, lockT = 0, lockMax = 0;
+  const setOn = cur => navLinks.forEach((a, k) => a.classList.toggle('on', k === cur));
   function onScroll() {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? clamp(y / max, 0, 1) : 0})`;
     pill.classList.toggle('show', y > 260); toTop.classList.toggle('show', y > 900);
     let cur = 0; sections.forEach((s, k) => { if (s && s.getBoundingClientRect().top <= innerHeight * .4) cur = k; });
-    navLinks.forEach((a, k) => a.classList.toggle('on', k === cur));
+    if (y >= max - 4) cur = sections.length - 1; // the contact footer is too short to reach the 40% line, so the page bottom counts as Contact
+    setOn(navLock !== null ? navLock : cur);
     updateReveal(); spreadLayers(); ticking = false;
   }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  // a tapped link lights up at once and stays lit while the smooth scroll runs
+  const unlock = () => { if (navLock === null) return; clearTimeout(lockT); clearTimeout(lockMax); navLock = null; onScroll(); };
+  const arrived = () => { if (Math.abs(scrollY - lockDest) <= 2) unlock(); }; // keep the lock until the scroll has really reached the section
+  navLinks.forEach((a, k) => a.addEventListener('click', () => {
+    navLock = k; setOn(k);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    lockDest = sections[k] ? clamp(Math.round(sections[k].getBoundingClientRect().top + scrollY), 0, Math.max(max, 0)) : scrollY;
+    clearTimeout(lockT); clearTimeout(lockMax);
+    lockT = setTimeout(arrived, 300); // already there (e.g. Contact at the page bottom): nothing will scroll
+    lockMax = setTimeout(unlock, 4000); // safety net
+    if (sections[k] && sections[k].id === 'contact') {
+      const f = sections[k]; f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash');
+      clearTimeout(f._t); f._t = setTimeout(() => f.classList.remove('flash'), 1200);
+    }
+  }));
+  addEventListener('scroll', () => {
+    if (navLock !== null) { clearTimeout(lockT); lockT = setTimeout(arrived, 150); }
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  // the visitor scrolling by hand ends the lock straight away
+  ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, unlock, { passive: true }));
   addEventListener('resize', onScroll); onScroll();
   toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
